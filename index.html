@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estruturas de Mercado - Apresentação Completa</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  }
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-normal);
+    overflow-x: hidden;
+}
+
+.presentation-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.slide {
+    display: none;
+    min-height: 100vh;
+    padding: var(--space-32);
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-standard);
+}
+
+.slide.active {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+}
+
+.slide-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Home Slide */
+.home-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--color-bg-1);
+}
+
+.home-title {
+    font-size: 56px;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-24);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.home-subtitle {
+    font-size: var(--font-size-2xl);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-32);
+    font-weight: var(--font-weight-normal);
+}
+
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-16);
+    max-width: 900px;
+    width: 100%;
+    margin-top: var(--space-32);
+}
+
+.nav-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary);
+}
+
+.nav-card-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+}
+
+.nav-card-desc {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* Slide Header */
+.slide-header {
+    margin-bottom: var(--space-32);
+}
+
+.slide-title {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-16);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.slide-intro {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+/* Content Cards */
+.content-section {
+    margin-bottom: var(--space-24);
+}
+
+.section-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-16);
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--space-16);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-24);
+}
+
+.info-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    box-shadow: var(--shadow-sm);
+}
+
+.info-card h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-12);
+}
+
+.info-list {
+    list-style: none;
+    padding: 0;
+}
+
+.info-list li {
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    padding: var(--space-8) 0;
+    padding-left: var(--space-24);
+    position: relative;
+    line-height: 1.6;
+}
+
+.info-list li:before {
+    content: "•";
+    position: absolute;
+    left: var(--space-8);
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: var(--font-size-lg);
+}
+
+/* Examples Section */
+.examples-box {
+    background: var(--color-bg-3);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    margin-bottom: var(--space-24);
+}
+
+.examples-box h4 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-12);
+}
+
+.example-item {
+    background: var(--color-surface);
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-8);
+    border-left: 3px solid var(--color-primary);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+}
+
+/* Comparison Table */
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--space-24);
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: var(--space-16);
+    text-align: left;
+    border-bottom: 1px solid var(--color-card-border);
+    font-size: var(--font-size-base);
+}
+
+.comparison-table th {
+    background: var(--color-bg-1);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    position: sticky;
+    top: 0;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table tr:hover {
+    background: var(--color-bg-2);
+}
+
+/* Chart Container */
+.chart-container {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    margin-bottom: var(--space-24);
+    text-align: center;
+}
+
+.chart-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-base);
+}
+
+.chart-caption {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--space-12);
+    font-style: italic;
+}
+
+/* Video Links */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-24);
+}
+
+.video-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    transition: all var(--duration-normal) var(--ease-standard);
+    box-shadow: var(--shadow-sm);
+}
+
+.video-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.video-card h4 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    margin-bottom: var(--space-12);
+    line-height: 1.5;
+}
+
+.video-link {
+    display: inline-block;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-8) var(--space-16);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-base);
+    transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.video-link:hover {
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+}
+
+/* Navigation Controls */
+.slide-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: var(--space-32);
+    gap: var(--space-16);
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-12) var(--space-24);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+    border: none;
+    text-decoration: none;
+    font-family: var(--font-family-base);
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    background: var(--color-secondary-hover);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.progress-indicator {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home-title {
+        font-size: 36px;
+    }
+    
+    .slide {
+        padding: var(--space-16);
+    }
+    
+    .nav-grid,
+    .card-grid,
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .comparison-table {
+        font-size: var(--font-size-sm);
+    }
+    
+    .comparison-table th,
+    .comparison-table td {
+        padding: var(--space-8);
+    }
+}
+
+/* Additional Utility Classes */
+.highlight-box {
+    background: var(--color-bg-5);
+    border-left: 4px solid var(--color-primary);
+    padding: var(--space-16);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-16);
+}
+
+.highlight-box p {
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--space-24);
+}
+
+@media (max-width: 768px) {
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Back to Home Button */
+.back-to-home {
+    position: fixed;
+    top: var(--space-24);
+    right: var(--space-24);
+    z-index: 1000;
+    background: var(--color-primary);
+    color: var(--color-btn-primary-text);
+    padding: var(--space-10) var(--space-20);
+    border-radius: var(--radius-base);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-standard);
+    border: none;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.back-to-home:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.back-to-home:active {
+    background: var(--color-primary-active);
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .back-to-home {
+        top: var(--space-16);
+        right: var(--space-16);
+        padding: var(--space-8) var(--space-16);
+        font-size: var(--font-size-sm);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 0: Home -->
+        <section class="slide home-slide active" data-slide="0">
+            <div class="slide-content">
+                <h1 class="home-title">Estruturas de Mercado</h1>
+                <p class="home-subtitle">Uma Análise Completa dos Modelos Econômicos Tradicionais e Digitais</p>
+                
+                <div class="nav-grid">
+                    <div class="nav-card" onclick="goToSlide(1)">
+                        <div class="nav-card-title">📚 Introdução</div>
+                        <p class="nav-card-desc">Conceitos fundamentais e fatores determinantes</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(2)">
+                        <div class="nav-card-title">⚖️ Concorrência Perfeita</div>
+                        <p class="nav-card-desc">Modelo teórico com muitos vendedores</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(3)">
+                        <div class="nav-card-title">👑 Monopólio</div>
+                        <p class="nav-card-desc">Único fornecedor no mercado</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(4)">
+                        <div class="nav-card-title">🏢 Oligopólio</div>
+                        <p class="nav-card-desc">Poucas empresas dominantes</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(5)">
+                        <div class="nav-card-title">🎨 Concorrência Monopolística</div>
+                        <p class="nav-card-desc">Muitas empresas, produtos diferenciados</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(6)" style="background: var(--color-bg-5); border-color: var(--color-primary);">
+                        <div class="nav-card-title">🔗 Plataformas de Dois Lados</div>
+                        <p class="nav-card-desc">A nova estrutura da economia digital (NOVO!)</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(7)">
+                        <div class="nav-card-title">📊 Comparação</div>
+                        <p class="nav-card-desc">Tabela comparativa das 5 estruturas</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(8)">
+                        <div class="nav-card-title">💻 Economia Digital</div>
+                        <p class="nav-card-desc">A transformação digital dos mercados</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(9)">
+                        <div class="nav-card-title">💡 Melhores Práticas</div>
+                        <p class="nav-card-desc">Dicas de apresentação e estudo</p>
+                    </div>
+                    <div class="nav-card" onclick="goToSlide(10)">
+                        <div class="nav-card-title">🎥 Recursos Adicionais</div>
+                        <p class="nav-card-desc">Vídeos e materiais complementares</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 1: Introdução -->
+        <section class="slide" data-slide="1">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">Introdução às Estruturas de Mercado</h2>
+                    <p class="slide-intro">As estruturas de mercado descrevem como os mercados são organizados com base no número de empresas, tipo de produto e barreiras à entrada.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">O que são Estruturas de Mercado?</h3>
+                    <div class="highlight-box">
+                        <p>Estruturas de mercado são modelos econômicos que classificam os mercados de acordo com suas características de concorrência, definindo como empresas interagem, formam preços e competem entre si.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Três Fatores Determinantes</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>1. Número de Empresas</h3>
+                            <ul class="info-list">
+                                <li>Uma única empresa (monopólio)</li>
+                                <li>Poucas empresas (oligopólio)</li>
+                                <li>Muitas empresas (concorrência perfeita ou monopolística)</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>2. Tipo de Produto</h3>
+                            <ul class="info-list">
+                                <li>Homogêneo: produtos idênticos entre si</li>
+                                <li>Diferenciado: produtos com características distintas</li>
+                                <li>Único: sem substitutos próximos</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>3. Barreiras à Entrada</h3>
+                            <ul class="info-list">
+                                <li>Nenhuma barreira</li>
+                                <li>Barreiras baixas</li>
+                                <li>Barreiras altas ou intransponíveis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Por que Estudar Estruturas de Mercado?</h3>
+                    <div class="examples-box">
+                        <ul class="info-list">
+                            <li>Compreender como empresas definem preços</li>
+                            <li>Analisar o nível de concorrência em diferentes setores</li>
+                            <li>Avaliar o impacto no bem-estar do consumidor</li>
+                            <li>Fundamentar políticas de defesa da concorrência</li>
+                            <li>Identificar oportunidades de mercado</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(0)">← Início</button>
+                    <span class="progress-indicator">1 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(2)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Concorrência Perfeita -->
+        <section class="slide" data-slide="2">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">⚖️ Concorrência Perfeita</h2>
+                    <p class="slide-intro">Modelo teórico onde há muitos vendedores e compradores, produtos homogêneos e nenhuma barreira à entrada ou saída do mercado.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Características Principais</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Estrutura do Mercado</h3>
+                            <ul class="info-list">
+                                <li>Muitas empresas pequenas</li>
+                                <li>Produto homogêneo (idêntico)</li>
+                                <li>Livre entrada e saída</li>
+                                <li>Transparência de mercado</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>Comportamento</h3>
+                            <ul class="info-list">
+                                <li>Tomador de preço (price taker)</li>
+                                <li>Nenhum controle sobre preços</li>
+                                <li>Lucro econômico zero no longo prazo</li>
+                                <li>Eficiência alocativa máxima</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Exemplos no Brasil</h3>
+                    <div class="examples-box">
+                        <h4>Mercados que se aproximam da concorrência perfeita:</h4>
+                        <div class="example-item">🥬 <strong>Feiras livres:</strong> Tomate, alface, frutas - produtos praticamente idênticos</div>
+                        <div class="example-item">🌾 <strong>Commodities agrícolas:</strong> Milho, trigo, soja no mercado spot</div>
+                        <div class="example-item">🥕 <strong>Mercado de hortifruti:</strong> Produtos básicos sem diferenciação</div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <h3>✅ Vantagens</h3>
+                        <ul class="info-list">
+                            <li>Eficiência alocativa máxima</li>
+                            <li>Preços mais baixos para consumidores</li>
+                            <li>Produção no nível ótimo</li>
+                            <li>Bem-estar social maximizado</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>❌ Desvantagens</h3>
+                        <ul class="info-list">
+                            <li>Baixa margem de lucro</li>
+                            <li>Difícil sustentabilidade</li>
+                            <li>Modelo teórico, raro na prática</li>
+                            <li>Pouco incentivo à inovação</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(1)">← Anterior</button>
+                    <span class="progress-indicator">2 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(3)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Monopólio -->
+        <section class="slide" data-slide="3">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">👑 Monopólio</h2>
+                    <p class="slide-intro">Estrutura de mercado onde existe apenas uma empresa fornecedora de um produto sem substitutos próximos, com controle total sobre preços.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Características Principais</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Estrutura do Mercado</h3>
+                            <ul class="info-list">
+                                <li>Uma única empresa</li>
+                                <li>Produto único sem substitutos</li>
+                                <li>Barreiras muito altas à entrada</li>
+                                <li>Controle total do mercado</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>Comportamento</h3>
+                            <ul class="info-list">
+                                <li>Formador de preço (price maker)</li>
+                                <li>Define preço e quantidade</li>
+                                <li>Lucro econômico positivo no longo prazo</li>
+                                <li>Poder de mercado significativo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Tipos de Barreiras à Entrada</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Legais</h3>
+                            <ul class="info-list">
+                                <li>Patentes e direitos autorais</li>
+                                <li>Concessões governamentais</li>
+                                <li>Licenças exclusivas</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>Tecnológicas</h3>
+                            <ul class="info-list">
+                                <li>Conhecimento exclusivo</li>
+                                <li>Tecnologia proprietária</li>
+                                <li>Controle de recursos essenciais</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>Econômicas</h3>
+                            <ul class="info-list">
+                                <li>Economias de escala</li>
+                                <li>Alto investimento inicial</li>
+                                <li>Monopólio natural</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Exemplos no Brasil</h3>
+                    <div class="examples-box">
+                        <h4>Casos históricos e atuais de monopólio:</h4>
+                        <div class="example-item">📮 <strong>Correios:</strong> Monopólio na entrega de cartas e telegramas</div>
+                        <div class="example-item">🛢️ <strong>Petrobras:</strong> Monopólio na exploração de petróleo até 1997</div>
+                        <div class="example-item">💧 <strong>Saneamento:</strong> Empresas de água e esgoto em muitos municípios</div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <h3>✅ Vantagens</h3>
+                        <ul class="info-list">
+                            <li>Investimentos em P&amp;D</li>
+                            <li>Economias de escala</li>
+                            <li>Padronização de serviços</li>
+                            <li>Evita duplicação de infraestrutura</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>❌ Desvantagens</h3>
+                        <ul class="info-list">
+                            <li>Preços mais altos</li>
+                            <li>Produção abaixo do ótimo social</li>
+                            <li>Ineficiência alocativa</li>
+                            <li>Falta de inovação e qualidade</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(2)">← Anterior</button>
+                    <span class="progress-indicator">3 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(4)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Oligopólio -->
+        <section class="slide" data-slide="4">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">🏢 Oligopólio</h2>
+                    <p class="slide-intro">Estrutura de mercado dominada por poucas empresas grandes, com alta interdependência estratégica e barreiras significativas à entrada.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Características Principais</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Estrutura do Mercado</h3>
+                            <ul class="info-list">
+                                <li>Poucas empresas dominantes</li>
+                                <li>Produto homogêneo ou diferenciado</li>
+                                <li>Barreiras altas à entrada</li>
+                                <li>Alta concentração de mercado</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>Comportamento</h3>
+                            <ul class="info-list">
+                                <li>Controle significativo sobre preços</li>
+                                <li>Interdependência estratégica</li>
+                                <li>Possibilidade de cartéis</li>
+                                <li>Lucro econômico positivo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Exemplos no Brasil</h3>
+                    <div class="examples-box">
+                        <h4>Setores oligopolizados na economia brasileira:</h4>
+                        <div class="example-item">🍺 <strong>Cerveja:</strong> Ambev (70%), Brasil Kirin, Heineken - controlam 98% do mercado</div>
+                        <div class="example-item">📱 <strong>Telefonia móvel:</strong> Vivo, Claro, Tim - dominam o setor</div>
+                        <div class="example-item">✈️ <strong>Aviação:</strong> Gol, Latam, Azul - poucas companhias aéreas</div>
+                        <div class="example-item">🛒 <strong>Supermercados:</strong> Pão de Açúcar, Carrefour, Walmart</div>
+                        <div class="example-item">🏦 <strong>Bancos:</strong> Itaú, Bradesco, Banco do Brasil, Santander</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">O que é um Cartel?</h3>
+                    <div class="highlight-box">
+                        <p><strong>Cartel</strong> é um acordo ilegal entre empresas para fixar preços, dividir mercados ou limitar a produção, reduzindo artificialmente a concorrência. É combatido por órgãos como o CADE (Conselho Administrativo de Defesa Econômica) no Brasil.</p>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <h3>✅ Vantagens</h3>
+                        <ul class="info-list">
+                            <li>Investimentos em tecnologia</li>
+                            <li>Economias de escala</li>
+                            <li>Qualidade padronizada</li>
+                            <li>Capacidade de inovação</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>❌ Desvantagens</h3>
+                        <ul class="info-list">
+                            <li>Preços elevados</li>
+                            <li>Redução da concorrência</li>
+                            <li>Risco de formação de cartéis</li>
+                            <li>Menor variedade de produtos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(3)">← Anterior</button>
+                    <span class="progress-indicator">4 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(5)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Concorrência Monopolística -->
+        <section class="slide" data-slide="5">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">🎨 Concorrência Monopolística</h2>
+                    <p class="slide-intro">Estrutura de mercado com muitas empresas oferecendo produtos similares mas diferenciados, com baixas barreiras à entrada e concorrência não-preço.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Características Principais</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Estrutura do Mercado</h3>
+                            <ul class="info-list">
+                                <li>Muitas empresas</li>
+                                <li>Produtos diferenciados</li>
+                                <li>Baixas barreiras à entrada</li>
+                                <li>Marcas distintas</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>Comportamento</h3>
+                            <ul class="info-list">
+                                <li>Algum controle sobre preços</li>
+                                <li>Concorrência não-preço</li>
+                                <li>Investimento em marketing</li>
+                                <li>Lucro econômico zero no longo prazo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Concorrência Não-Preço</h3>
+                    <div class="highlight-box">
+                        <p>Na concorrência monopolística, as empresas competem através de <strong>diferenciação de produto</strong>, qualidade, atendimento, localização, marca e marketing, ao invés de apenas reduzir preços. Isso permite que cada empresa tenha algum poder sobre o preço de seu produto.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Exemplos no Brasil</h3>
+                    <div class="examples-box">
+                        <h4>Setores com concorrência monopolística:</h4>
+                        <div class="example-item">🍽️ <strong>Restaurantes:</strong> Culinária diversificada, cada um com seu diferencial</div>
+                        <div class="example-item">💇 <strong>Salões de beleza e barbearias:</strong> Atendimento e localização variados</div>
+                        <div class="example-item">👕 <strong>Lojas de roupas e calçados:</strong> Marcas e estilos diferentes</div>
+                        <div class="example-item">☕ <strong>Cafeterias:</strong> Ambiente, cardápio e experiência únicos</div>
+                        <div class="example-item">💪 <strong>Academias de ginástica:</strong> Equipamentos, aulas e horários distintos</div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <h3>✅ Vantagens</h3>
+                        <ul class="info-list">
+                            <li>Grande variedade de produtos</li>
+                            <li>Inovação contínua</li>
+                            <li>Atende preferências diversas</li>
+                            <li>Liberdade de escolha ao consumidor</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>❌ Desvantagens</h3>
+                        <ul class="info-list">
+                            <li>Custos de marketing elevados</li>
+                            <li>Excesso de capacidade</li>
+                            <li>Preços acima do custo marginal</li>
+                            <li>Possível desperdício em propaganda</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(4)">← Anterior</button>
+                    <span class="progress-indicator">5 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(6)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Plataformas de Dois Lados (NEW) -->
+        <section class="slide" data-slide="6">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">🔗 Plataformas de Dois Lados</h2>
+                    <p class="slide-intro" style="font-size: var(--font-size-xl); color: var(--color-primary); font-weight: var(--font-weight-semibold);">A Nova Estrutura da Economia Digital — NOVIDADE!</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Definição</h3>
+                    <div class="highlight-box">
+                        <p>Plataforma que <strong>conecta dois grupos distintos e interdependentes de usuários</strong>, facilitando interações e transações entre eles. Cada grupo precisa do outro para extrair valor da plataforma.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Três Características Fundamentais</h3>
+                    <div class="card-grid">
+                        <div class="info-card" style="background: var(--color-bg-1);">
+                            <h3>🔄 Dois Grupos Interdependentes</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);"><strong>Descrição:</strong> Cada grupo precisa do outro para extrair valor</p>
+                            <p style="margin-top: 8px; line-height: 1.6; color: var(--color-text-secondary);"><strong>Exemplo:</strong> Motoristas e passageiros no Uber</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-3);">
+                            <h3>🔌 Externalidades de Rede Cruzadas</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);"><strong>Descrição:</strong> O valor para um lado aumenta quando o outro lado cresce</p>
+                            <p style="margin-top: 8px; line-height: 1.6; color: var(--color-text-secondary);"><strong>Exemplo:</strong> Mais restaurantes no iFood atrai mais consumidores</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-6);">
+                            <h3>💰 Estrutura de Preços Não-Neutra</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);"><strong>Descrição:</strong> A plataforma pode subsidiar um lado para atrair o outro</p>
+                            <p style="margin-top: 8px; line-height: 1.6; color: var(--color-text-secondary);"><strong>Exemplo:</strong> Google é grátis para usuários, anunciantes pagam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Exemplos Brasileiros Detalhados</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>🚗 UBER</h3>
+                            <ul class="info-list">
+                                <li><strong>Lado A:</strong> Motoristas parceiros</li>
+                                <li><strong>Lado B:</strong> Passageiros</li>
+                                <li><strong>Receita:</strong> Comissão de 25% sobre cada corrida</li>
+                                <li><strong>Efeito de rede:</strong> Mais motoristas = menor tempo de espera = mais passageiros</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🍔 iFOOD</h3>
+                            <ul class="info-list">
+                                <li><strong>Lado A:</strong> Restaurantes e estabelecimentos</li>
+                                <li><strong>Lado B:</strong> Consumidores</li>
+                                <li><strong>Receita:</strong> Comissão sobre pedidos + taxas de entrega</li>
+                                <li><strong>Efeito de rede:</strong> Mais restaurantes = mais variedade = mais pedidos</li>
+                                <li><strong>Extra:</strong> iFood Pago oferece crédito aos restaurantes</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🛒 MERCADO LIVRE</h3>
+                            <ul class="info-list">
+                                <li><strong>Lado A:</strong> Vendedores/lojistas</li>
+                                <li><strong>Lado B:</strong> Compradores</li>
+                                <li><strong>Receita:</strong> Taxas de anúncio + comissões + Mercado Pago</li>
+                                <li><strong>Efeito de rede:</strong> Mais vendedores = mais produtos = mais compradores</li>
+                                <li><strong>Ecossistema:</strong> Marketplace + Pagamentos + Logística</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🏠 AIRBNB</h3>
+                            <ul class="info-list">
+                                <li><strong>Lado A:</strong> Anfitriões (proprietários)</li>
+                                <li><strong>Lado B:</strong> Hóspedes/viajantes</li>
+                                <li><strong>Receita:</strong> Comissão sobre reservas</li>
+                                <li><strong>Efeito de rede:</strong> Mais propriedades = mais opções = mais reservas</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>💳 CARTÕES DE CRÉDITO</h3>
+                            <ul class="info-list">
+                                <li><strong>Lado A:</strong> Estabelecimentos comerciais</li>
+                                <li><strong>Lado B:</strong> Consumidores</li>
+                                <li><strong>Receita:</strong> Taxas dos comerciantes</li>
+                                <li><strong>Efeito de rede:</strong> Mais estabelecimentos aceitando = mais portadores</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>📱 FACEBOOK/INSTAGRAM</h3>
+                            <ul class="info-list">
+                                <li><strong>Lado A:</strong> Usuários e criadores</li>
+                                <li><strong>Lado B:</strong> Anunciantes</li>
+                                <li><strong>Receita:</strong> Publicidade</li>
+                                <li><strong>Subsídio:</strong> Usuários usam grátis, anunciantes pagam</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title" style="color: var(--color-error);">🐔🥚 O Problema da Galinha e do Ovo</h3>
+                    <div class="highlight-box" style="background: var(--color-bg-4); border-color: var(--color-error);">
+                        <p style="font-size: var(--font-size-lg); margin-bottom: 12px;"><strong>Desafio:</strong> Como atrair um lado sem ter o outro?</p>
+                        <p style="margin-bottom: 12px;">Vendedores não vêm sem compradores. Compradores não vêm sem vendedores. <strong>Precisa dos dois simultaneamente!</strong></p>
+                    </div>
+                    
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>🎯 Estratégias de Solução</h3>
+                            <ul class="info-list">
+                                <li>Foco em um lado primeiro (geralmente oferta)</li>
+                                <li>Começar pequeno e focado (nicho geográfico)</li>
+                                <li>Subsidiar um lado inicialmente</li>
+                                <li>Fazer coisas que não escalam no início</li>
+                                <li>Criar valor independente para cada lado</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>💡 Exemplos Práticos</h3>
+                            <ul class="info-list">
+                                <li><strong>Uber:</strong> Garantiu corridas aos motoristas iniciais</li>
+                                <li><strong>Tinder:</strong> Começou em campus universitários específicos</li>
+                                <li><strong>Airbnb:</strong> Focou em eventos com hotéis lotados</li>
+                                <li><strong>PayPal:</strong> Pagou US$ 10 para cada novo usuário</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Efeitos de Rede: A Força das Plataformas</h3>
+                    <div class="card-grid">
+                        <div class="info-card" style="background: var(--color-bg-1);">
+                            <h3>🔗 Efeitos Diretos</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Valor aumenta com mais usuários do <strong>mesmo lado</strong></p>
+                            <p style="margin-top: 8px; line-height: 1.6; color: var(--color-text-secondary);">Exemplo: WhatsApp — quanto mais amigos usam, mais útil é</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-3);">
+                            <h3>🔄 Efeitos Indiretos/Cruzados</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Valor aumenta com crescimento do <strong>outro lado</strong></p>
+                            <p style="margin-top: 8px; line-height: 1.6; color: var(--color-text-secondary);">Exemplo: Mais restaurantes no iFood atrai mais consumidores</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-6);">
+                            <h3>💥 Massa Crítica</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Ponto onde crescimento se torna <strong>autossustentável</strong></p>
+                            <p style="margin-top: 8px; line-height: 1.6; color: var(--color-text-secondary);">Depois desse ponto, a plataforma cresce exponencialmente</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="info-card">
+                        <h3>✅ Vantagens</h3>
+                        <ul class="info-list">
+                            <li>Alta escalabilidade sem ativos físicos</li>
+                            <li>Margem crescente com escala</li>
+                            <li>Efeitos de rede criam barreiras competitivas</li>
+                            <li>Redução de custos de transação</li>
+                            <li>Democratização de acesso</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>❌ Desvantagens</h3>
+                        <ul class="info-list">
+                            <li>Dificuldade inicial (problema galinha-ovo)</li>
+                            <li>Tendência a winner-takes-most</li>
+                            <li>Necessidade de balancear múltiplos lados</li>
+                            <li>Riscos regulatórios crescentes</li>
+                            <li>Dependência da qualidade de ambos os lados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(5)">← Anterior</button>
+                    <span class="progress-indicator">6 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(7)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Tabela Comparativa -->
+        <section class="slide" data-slide="6">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">📊 Tabela Comparativa das Estruturas</h2>
+                    <p class="slide-intro">Comparação lado a lado das quatro principais estruturas de mercado e suas características distintivas.</p>
+                </div>
+
+                <div class="content-section">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Concorrência Perfeita</th>
+                                <th>Monopólio</th>
+                                <th>Oligopólio</th>
+                                <th>Conc. Monopolística</th>
+                                <th style="background: var(--color-bg-5); color: var(--color-primary);">Plataformas 2L</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Número de empresas</strong></td>
+                                <td>Muitas pequenas</td>
+                                <td>Uma única</td>
+                                <td>Poucas dominantes</td>
+                                <td>Muitas</td>
+                                <td style="background: var(--color-bg-5);">Poucas dominantes (2-3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tipo de produto</strong></td>
+                                <td>Homogêneo</td>
+                                <td>Único/exclusivo</td>
+                                <td>Homo ou diferenciado</td>
+                                <td>Diferenciado</td>
+                                <td style="background: var(--color-bg-5);">Serviço de intermediação</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Controle sobre preços</strong></td>
+                                <td>Nenhum</td>
+                                <td>Total</td>
+                                <td>Significativo</td>
+                                <td>Algum controle</td>
+                                <td style="background: var(--color-bg-5);">Estrutura assimétrica</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Barreiras à entrada</strong></td>
+                                <td>Nenhuma</td>
+                                <td>Muito altas</td>
+                                <td>Altas</td>
+                                <td>Baixas</td>
+                                <td style="background: var(--color-bg-5);">Muito altas (rede)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exemplo no Brasil</strong></td>
+                                <td>Feiras, commodities</td>
+                                <td>Correios</td>
+                                <td>Cerveja, telefonia</td>
+                                <td>Restaurantes</td>
+                                <td style="background: var(--color-bg-5);">Uber, iFood, Mercado Livre</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Efeitos de rede</strong></td>
+                                <td>Não há</td>
+                                <td>Não relevantes</td>
+                                <td>Não centrais</td>
+                                <td>Não há</td>
+                                <td style="background: var(--color-bg-5);"><strong>CENTRAIS - Cruzados</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Modelo de negócio</strong></td>
+                                <td>Linear</td>
+                                <td>Linear</td>
+                                <td>Linear</td>
+                                <td>Linear</td>
+                                <td style="background: var(--color-bg-5);">Plataforma bilateral</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lucro no longo prazo</strong></td>
+                                <td>Lucro zero</td>
+                                <td>Lucro positivo</td>
+                                <td>Lucro positivo</td>
+                                <td>Lucro zero</td>
+                                <td style="background: var(--color-bg-5);">Lucro positivo (pós massa crítica)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Visualização Gráfica</h3>
+                    <div class="chart-container">
+                        <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/2ffde9fc9d3a4462d49e83fd784be0f9/d4c58087-e0a5-4fab-bd08-1c7cde69c9f0/dc4e8b69.png" alt="Comparação visual das cinco estruturas de mercado">
+                        <p class="chart-caption">Comparação visual das cinco estruturas de mercado por concentração e controle de preços</p>
+                    </div>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(6)">← Anterior</button>
+                    <span class="progress-indicator">7 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(8)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Economia Digital -->
+        <section class="slide" data-slide="8">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">💻 A Transformação Digital dos Mercados</h2>
+                    <p class="slide-intro">Como a economia digital e as plataformas estão redefinindo as estruturas de mercado tradicionais no século XXI.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Por Que Plataformas Dominam o Século XXI?</h3>
+                    <div class="card-grid">
+                        <div class="info-card" style="background: var(--color-bg-1);">
+                            <h3>🚀 Custo Marginal Próximo de Zero</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Adicionar um novo usuário custa quase nada, ao contrário de fábricas tradicionais que precisam de mais matéria-prima e equipamentos.</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-3);">
+                            <h3>🌍 Escalabilidade Global Instantânea</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Uma plataforma pode expandir para novos países sem precisar construir fábricas ou lojas físicas.</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-6);">
+                            <h3>🔗 Efeitos de Rede Criam Monopólios Naturais</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Quanto mais usuários, mais valiosa a plataforma fica, criando barreiras naturais de entrada.</p>
+                        </div>
+                        <div class="info-card" style="background: var(--color-bg-5);">
+                            <h3>🏭 Não Precisam Possuir Ativos Físicos</h3>
+                            <p style="margin-top: 12px; line-height: 1.6; color: var(--color-text);">Uber não tem carros, Airbnb não tem imóveis, iFood não tem restaurantes. São intermediários puros.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Empresas Mais Valiosas do Mundo</h3>
+                    <div class="highlight-box">
+                        <p>As 10 empresas mais valiosas do mundo em 2025 são quase todas <strong>plataformas ou ecossistemas digitais</strong>: Apple, Microsoft, Google (Alphabet), Amazon, Meta (Facebook), Alibaba, Tencent. Todas conectam usuários, desenvolvedores, anunciantes ou vendedores.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Diferenças das Estruturas Tradicionais</h3>
+                    <div class="examples-box">
+                        <h4>Plataformas vs. Negócios Lineares:</h4>
+                        <div class="example-item">🏭 <strong>Sem ativos físicos:</strong> Uber não possui carros, Airbnb não possui imóveis</div>
+                        <div class="example-item">🔄 <strong>Modelo de intermediação:</strong> Não produzem, apenas conectam oferta e demanda</div>
+                        <div class="example-item">📈 <strong>Escalabilidade muito maior:</strong> Crescimento exponencial sem custos proporcionais</div>
+                        <div class="example-item">🏆 <strong>Winner-takes-most:</strong> A maior plataforma tende a dominar totalmente</div>
+                        <div class="example-item">🔗 <strong>Poder de rede:</strong> Substitui o poder de ativos físicos como barreira competitiva</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">O Futuro das Estruturas de Mercado</h3>
+                    <div class="two-column">
+                        <div class="info-card">
+                            <h3>🔮 Tendências</h3>
+                            <ul class="info-list">
+                                <li>Mais setores sendo "uberizados"</li>
+                                <li>Crescimento de plataformas B2B</li>
+                                <li>Plataformas de plataformas (super apps)</li>
+                                <li>Descentralização (Web3, blockchain)</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>⚠️ Desafios</h3>
+                            <ul class="info-list">
+                                <li>Regulação antitruste mais rigorosa</li>
+                                <li>Questões de privacidade de dados</li>
+                                <li>Direitos trabalhistas de "parceiros"</li>
+                                <li>Concentração excessiva de poder</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>🎯 Conclusão:</strong> Plataformas de Dois Lados representam uma evolução fundamental nas estruturas de mercado. Enquanto as 4 estruturas tradicionais ainda existem, as plataformas digitais estão criando uma nova categoria que combina características de oligopólio com dinâmicas únicas de rede, transformando permanentemente a economia global.</p>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(7)">← Anterior</button>
+                    <span class="progress-indicator">8 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(9)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Melhores Práticas -->
+        <section class="slide" data-slide="7">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">💡 Melhores Práticas de Apresentação e Estudo</h2>
+                    <p class="slide-intro">Estratégias eficazes para ensinar, aprender e apresentar o conteúdo sobre estruturas de mercado.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Dicas para Apresentação Eficaz</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>📚 Conteúdo</h3>
+                            <ul class="info-list">
+                                <li>Use exemplos práticos do dia a dia</li>
+                                <li>Compare estruturas lado a lado</li>
+                                <li>Relacione com empresas conhecidas</li>
+                                <li>Explique o impacto para o consumidor</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🎯 Visual</h3>
+                            <ul class="info-list">
+                                <li>Utilize gráficos e tabelas visuais</li>
+                                <li>Use cores para diferenciar estruturas</li>
+                                <li>Inclua imagens e ícones relevantes</li>
+                                <li>Mantenha slides limpos e organizados</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🗣️ Apresentação</h3>
+                            <ul class="info-list">
+                                <li>Conte histórias reais de empresas</li>
+                                <li>Faça perguntas ao público</li>
+                                <li>Use exemplos locais e atuais</li>
+                                <li>Relacione teoria com prática</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Estratégias de Estudo</h3>
+                    <div class="examples-box">
+                        <h4>Como estudar estruturas de mercado de forma efetiva:</h4>
+                        <div class="example-item">🔍 <strong>Identifique exemplos reais:</strong> Observe empresas no seu cotidiano e classifique-as</div>
+                        <div class="example-item">📈 <strong>Desenhe gráficos:</strong> Pratique curvas de oferta e demanda para cada estrutura</div>
+                        <div class="example-item">💰 <strong>Compare preços:</strong> Analise diferenças de preço entre estruturas similares</div>
+                        <div class="example-item">📰 <strong>Leia notícias econômicas:</strong> Acompanhe fusões, aquisições e casos antitruste</div>
+                        <div class="example-item">✏️ <strong>Faça exercícios:</strong> Resolva problemas práticos de cada estrutura</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Principais Conceitos para Memorizar</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>🎯 Foco no Essencial</h3>
+                            <ul class="info-list">
+                                <li>Número de empresas em cada estrutura</li>
+                                <li>Nível de controle sobre preços</li>
+                                <li>Tipo de produto (homogêneo vs diferenciado)</li>
+                                <li>Altura das barreiras à entrada</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>💼 Exemplos Brasileiros</h3>
+                            <ul class="info-list">
+                                <li>Feiras livres = Concorrência Perfeita</li>
+                                <li>Correios = Monopólio</li>
+                                <li>Cervejarias = Oligopólio</li>
+                                <li>Restaurantes = Conc. Monopolística</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>💡 Dica Final:</strong> A melhor forma de aprender estruturas de mercado é observando o mundo real. Toda vez que você comprar algo, pense: quantas empresas oferecem esse produto? Elas têm controle sobre o preço? Isso tornará o conceito muito mais concreto!</p>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(8)">← Anterior</button>
+                    <span class="progress-indicator">9 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(10)">Próximo →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Recursos Adicionais -->
+        <section class="slide" data-slide="8">
+            <div class="slide-content">
+                <button class="back-to-home" onclick="goToSlide(0)">
+                    <span>🏠</span>
+                    <span>Voltar ao Início</span>
+                </button>
+                <div class="slide-header">
+                    <h2 class="slide-title">🎥 Recursos Adicionais</h2>
+                    <p class="slide-intro">Vídeos explicativos, materiais complementares e sugestões para aprofundar seus conhecimentos sobre estruturas de mercado.</p>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Vídeos Recomendados no YouTube</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <h4>Perfect Competition, Monopoly, Oligopoly, and Monopsony</h4>
+                            <a href="https://www.youtube.com/watch?v=BT3pWYPijUU" target="_blank" class="video-link">Assistir no YouTube →</a>
+                        </div>
+                        <div class="video-card">
+                            <h4>[BAP] Introdução a Economia - Estruturas de Mercado</h4>
+                            <a href="https://www.youtube.com/watch?v=QgGlBdDPcw4" target="_blank" class="video-link">Assistir no YouTube →</a>
+                        </div>
+                        <div class="video-card">
+                            <h4>Estruturas de Mercado - Economia</h4>
+                            <a href="https://www.youtube.com/watch?v=ZkLujn5z400" target="_blank" class="video-link">Assistir no YouTube →</a>
+                        </div>
+                        <div class="video-card">
+                            <h4>Estruturas de mercado (versão moderna)</h4>
+                            <a href="https://www.youtube.com/watch?v=Sn0v115FfGA" target="_blank" class="video-link">Assistir no YouTube →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Sugestões de Leitura</h3>
+                    <div class="examples-box">
+                        <h4>Materiais para aprofundamento:</h4>
+                        <div class="example-item">📖 <strong>Livros de Microeconomia:</strong> Pindyck &amp; Rubinfeld, Varian, Mankiw</div>
+                        <div class="example-item">🌐 <strong>Sites do CADE:</strong> Casos práticos de defesa da concorrência no Brasil</div>
+                        <div class="example-item">📊 <strong>Relatórios setoriais:</strong> Análises de concentração de mercado por setor</div>
+                        <div class="example-item">📰 <strong>Jornais econômicos:</strong> Valor Econômico, Folha, O Globo</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Exercícios Práticos</h3>
+                    <div class="card-grid">
+                        <div class="info-card">
+                            <h3>Exercício 1: Classificação</h3>
+                            <p style="margin-top: 12px; line-height: 1.6;">Identifique 5 empresas ou setores diferentes e classifique-os de acordo com a estrutura de mercado. Justifique sua resposta baseando-se nas características estudadas.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Exercício 2: Análise de Notícias</h3>
+                            <p style="margin-top: 12px; line-height: 1.6;">Encontre uma notícia sobre fusão ou aquisição de empresas e analise como isso impacta a estrutura de mercado do setor.</p>
+                        </div>
+                        <div class="info-card">
+                            <h3>Exercício 3: Comparação de Preços</h3>
+                            <p style="margin-top: 12px; line-height: 1.6;">Compare preços de produtos similares em diferentes estruturas de mercado. Por que há diferenças? Como isso afeta o consumidor?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3 class="section-title">Órgãos e Instituições Relevantes</h3>
+                    <div class="two-column">
+                        <div class="info-card">
+                            <h3>🇧🇷 Brasil</h3>
+                            <ul class="info-list">
+                                <li><strong>CADE:</strong> Conselho Administrativo de Defesa Econômica</li>
+                                <li><strong>ANATEL:</strong> Agência Nacional de Telecomunicações</li>
+                                <li><strong>ANP:</strong> Agência Nacional do Petróleo</li>
+                                <li><strong>SEAE:</strong> Secretaria de Advocacia da Concorrência</li>
+                            </ul>
+                        </div>
+                        <div class="info-card">
+                            <h3>🌍 Internacional</h3>
+                            <ul class="info-list">
+                                <li><strong>FTC:</strong> Federal Trade Commission (EUA)</li>
+                                <li><strong>Comissão Europeia:</strong> Política de concorrência da UE</li>
+                                <li><strong>OCDE:</strong> Estudos sobre concorrência</li>
+                                <li><strong>Banco Mundial:</strong> Relatórios econômicos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <p><strong>🎓 Conclusão:</strong> O estudo das estruturas de mercado é fundamental para compreender como funcionam os mercados reais, como empresas tomam decisões estratégicas e como políticas públicas podem promover concorrência e bem-estar. Continue explorando exemplos práticos e acompanhe as mudanças nos mercados brasileiros!</p>
+                </div>
+
+                <div class="slide-controls">
+                    <button class="btn btn-secondary" onclick="goToSlide(9)">← Anterior</button>
+                    <span class="progress-indicator">10 / 10</span>
+                    <button class="btn btn-primary" onclick="goToSlide(0)">🏠 Voltar ao Início</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function goToSlide(slideNumber) {
+            // Remove active class from current slide
+            slides[currentSlide].classList.remove('active');
+            
+            // Update current slide
+            currentSlide = slideNumber;
+            
+            // Add active class to new slide
+            slides[currentSlide].classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'Home') {
+                goToSlide(0);
+            }
+        });
+
+        // Initialize first slide
+        window.addEventListener('DOMContentLoaded', () => {
+            slides[0].classList.add('active');
+        });
+    </script>
+</body>
+</html>
